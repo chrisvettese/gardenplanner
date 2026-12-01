@@ -3,7 +3,8 @@ import type { GardenPlan } from '../types';
 import CellView from './CellView';
 import NoteView from './NoteView';
 import EditPopover from './EditPopover';
-import { ADD_CELL_MIN_SCALE, ARROW_PAN_STEP, CELL_SIZE, MAX_SCALE, MIN_SCALE, screenToWorld, worldToScreen, type Viewport } from './constants';
+import { ADD_CELL_MIN_SCALE, ARROW_PAN_STEP, CELL_SIZE, MAX_SCALE, MIN_SCALE, minNoteHeight, screenToWorld, worldToScreen, type Viewport } from './constants';
+import { DEFAULT_NOTE_FONT_SIZE } from '../state/useGardenPlan';
 
 type Selection = { type: 'cell' | 'note'; id: string } | null;
 
@@ -16,7 +17,7 @@ interface GardenCanvasProps {
   onAddCell: (x: number, y: number) => void;
   onUpdateCell: (id: string, patch: { color?: string; text?: string; fontSize?: number; plants?: string[]; rotated?: boolean }) => void;
   onDeleteCell: (id: string) => void;
-  onUpdateNote: (id: string, patch: { color?: string; text?: string; x?: number; y?: number; width?: number; height?: number; markdown?: boolean }) => void;
+  onUpdateNote: (id: string, patch: { color?: string; text?: string; x?: number; y?: number; width?: number; height?: number; markdown?: boolean; fontSize?: number }) => void;
   onDeleteNote: (id: string) => void;
   onSelect: (selection: Selection) => void;
 }
@@ -245,6 +246,10 @@ export default function GardenCanvas({
               onChangeColor={(color) => onUpdateNote(selectedNote.id, { color })}
               onDelete={() => onDeleteNote(selectedNote.id)}
               onClose={() => onSelect(null)}
+              fontSize={selectedNote.fontSize ?? DEFAULT_NOTE_FONT_SIZE}
+              onChangeFontSize={(fontSize) =>
+                onUpdateNote(selectedNote.id, { fontSize, height: Math.max(selectedNote.height, minNoteHeight(fontSize)) })
+              }
               markdown={!!selectedNote.markdown}
               onChangeMarkdown={(markdown) => onUpdateNote(selectedNote.id, { markdown })}
             />

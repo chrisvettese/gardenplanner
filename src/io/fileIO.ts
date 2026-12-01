@@ -1,6 +1,6 @@
 import { strFromU8, strToU8, unzipSync, zipSync } from 'fflate';
 import type { Cell, GardenPlan, Note } from '../types';
-import { DEFAULT_CELL_FONT_SIZE } from '../state/useGardenPlan';
+import { DEFAULT_CELL_FONT_SIZE, DEFAULT_NOTE_FONT_SIZE } from '../state/useGardenPlan';
 import { MAX_PLANTS_PER_CELL } from '../plants/catalog';
 import type { ImageAssets } from './imageAssets';
 
@@ -43,7 +43,8 @@ export function parsePlan(data: unknown): GardenPlan {
       ...c,
       plants: Array.isArray(c.plants) ? c.plants.slice(0, MAX_PLANTS_PER_CELL) : [],
     })),
-    notes: d.notes as GardenPlan['notes'],
+    // Older files predate per-note font size too.
+    notes: (d.notes as Note[]).map((n) => ({ fontSize: DEFAULT_NOTE_FONT_SIZE, ...n })),
   };
 }
 

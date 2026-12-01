@@ -14,8 +14,7 @@ save/reload to continue a plan later.
 - **Click a square** (or note) to open its editor: type a label, pick
   plants from the catalog (up to 9 per square, repeats allowed — e.g.
   2 tomatoes + 2 peppers), pick a color (recently-used colors show up
-  first for quick reuse), adjust the label's font size (squares only),
-  or delete it.
+  first for quick reuse), adjust the text's font size, or delete it.
 - **Plants**: a square with plants selected shows their icons instead
   of its text label, arranged in a grid that gets denser as you add
   more (1 big icon, up to a 3x3 of small ones for 9). Click the square
@@ -28,7 +27,11 @@ save/reload to continue a plan later.
 - **+ Note** adds a freeform text box anywhere on the canvas — for
   things like a spray schedule or a legend that isn't tied to one
   square. Drag it by its body to reposition it, or drag the handle at
-  its bottom-right corner (visible when selected) to resize it. Check
+  its bottom-right corner (visible when selected) to resize it — width
+  and height resize independently, so a short line of text doesn't
+  have to drag a tall, mostly-empty box along with it. A note can
+  never be resized shorter than one line of its own text, so bumping
+  the font size up on an already-short note grows it to fit. Check
   "Markdown" in its editor to format the text (headings, bold/italic,
   lists, links, code, blockquotes) instead of showing it as plain
   text — off by default. Cell labels don't support this.
@@ -91,7 +94,7 @@ rename it to `.zip` and any archive tool will happily open it) containing:
   "name": "2026 Plants - June Update",
   "cells": [{ "id": "…", "x": 0, "y": 0, "color": "#d7ecc8", "text": "Melon", "fontSize": 11, "plants": ["tomato", "tomato", "pepper"] }],
   "notes": [
-    { "id": "…", "x": 820, "y": 40, "width": 220, "height": 140, "color": "#fff8d6", "text": "**Koppert** biweekly…", "markdown": true },
+    { "id": "…", "x": 820, "y": 40, "width": 220, "height": 140, "color": "#fff8d6", "text": "**Koppert** biweekly…", "fontSize": 12, "markdown": true },
     { "id": "abc123", "x": 300, "y": 500, "width": 240, "height": 160, "color": "#fff8d6", "text": "", "image": "images/abc123.jpg" }
   ]
 }

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { MAX_CELL_FONT_SIZE, MIN_CELL_FONT_SIZE } from '../state/useGardenPlan';
+import { MAX_FONT_SIZE, MIN_FONT_SIZE } from '../state/useGardenPlan';
 import { MAX_PLANTS_PER_CELL, PLANT_CATALOG, getPlant } from '../plants/catalog';
 
 const PRESET_COLORS = ['#d7ecc8', '#bfe3f0', '#f7d6e0', '#fff2b3', '#e3d5f5', '#ffd9b3', '#ffffff', '#d9d9d9'];
@@ -15,9 +15,9 @@ interface EditPopoverProps {
   onChangeColor: (color: string) => void;
   onDelete: () => void;
   onClose: () => void;
-  /** Only squares have an adjustable font size and a plant picker; omit both for notes. */
   fontSize?: number;
   onChangeFontSize?: (fontSize: number) => void;
+  /** Only squares have a plant picker; omit for notes. */
   plants?: string[];
   onChangePlants?: (plants: string[]) => void;
   rotated?: boolean;
@@ -159,8 +159,8 @@ export default function EditPopover({
             type="button"
             className="gp-btn"
             aria-label="Decrease font size"
-            disabled={fontSize <= MIN_CELL_FONT_SIZE}
-            onClick={() => onChangeFontSize(Math.max(MIN_CELL_FONT_SIZE, fontSize - 1))}
+            disabled={fontSize <= MIN_FONT_SIZE}
+            onClick={() => onChangeFontSize(Math.max(MIN_FONT_SIZE, fontSize - 1))}
           >
             −
           </button>
@@ -169,8 +169,8 @@ export default function EditPopover({
             type="button"
             className="gp-btn"
             aria-label="Increase font size"
-            disabled={fontSize >= MAX_CELL_FONT_SIZE}
-            onClick={() => onChangeFontSize(Math.min(MAX_CELL_FONT_SIZE, fontSize + 1))}
+            disabled={fontSize >= MAX_FONT_SIZE}
+            onClick={() => onChangeFontSize(Math.min(MAX_FONT_SIZE, fontSize + 1))}
           >
             +
           </button>

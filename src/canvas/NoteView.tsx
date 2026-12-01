@@ -1,8 +1,8 @@
 import { useRef } from 'react';
 import Markdown from 'markdown-to-jsx';
 import type { Note } from '../types';
-
-const MIN_NOTE_SIZE = 48;
+import { DEFAULT_NOTE_FONT_SIZE } from '../state/useGardenPlan';
+import { MIN_NOTE_WIDTH, minNoteHeight } from './constants';
 
 interface NoteViewProps {
   note: Note;
@@ -14,6 +14,7 @@ interface NoteViewProps {
 }
 
 export default function NoteView({ note, selected, scale, onSelect, onMove, onResize }: NoteViewProps) {
+  const fontSize = note.fontSize ?? DEFAULT_NOTE_FONT_SIZE;
   const dragState = useRef<{ startScreenX: number; startScreenY: number; startX: number; startY: number; moved: boolean } | null>(null);
   const resizeState = useRef<{ startScreenX: number; startScreenY: number; startWidth: number; startHeight: number } | null>(null);
 
@@ -49,15 +50,12 @@ export default function NoteView({ note, selected, scale, onSelect, onMove, onRe
     if (!resize) return;
     const dx = (e.clientX - resize.startScreenX) / scale;
     const dy = (e.clientY - resize.startScreenY) / scale;
-    // Scale both dimensions together by how far the corner moved along the
-    // box's own diagonal, rather than letting width/height track dx/dy
-    // independently — that let a mostly-horizontal or -vertical drag distort
-    // the box out of its original proportions instead of just resizing it.
-    const startDiagonal = Math.hypot(resize.startWidth, resize.startHeight);
-    const newDiagonal = Math.hypot(resize.startWidth + dx, resize.startHeight + dy);
-    const minScale = MIN_NOTE_SIZE / Math.min(resize.startWidth, resize.startHeight);
-    const scaleFactor = Math.max(minScale, newDiagonal / startDiagonal);
-    onResize(Math.round(resize.startWidth * scaleFactor), Math.round(resize.startHeight * scaleFactor));
+    // Width and height track the drag independently — a note's aspect ratio
+    // has no reason to stay fixed; a single short line of text wants a
+    // short, wide box, not a square one.
+    const width = Math.max(MIN_NOTE_WIDTH, Math.round(resize.startWidth + dx));
+    const height = Math.max(minNoteHeight(fontSize), Math.round(resize.startHeight + dy));
+    onResize(width, height);
   }
 
   function handleResizePointerUp(e: React.PointerEvent) {
@@ -68,7 +66,7 @@ export default function NoteView({ note, selected, scale, onSelect, onMove, onRe
   return (
     <div
       className={`gp-note${selected ? ' gp-note--selected' : ''}`}
-      style={{ left: note.x, top: note.y, width: note.width, height: note.height, background: note.color }}
+      style={{ left: note.x, top: note.y, width: note.width, height: note.height, background: note.color, fontSize }}
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}

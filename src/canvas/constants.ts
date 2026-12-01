@@ -11,6 +11,17 @@ export const ADD_CELL_MIN_SCALE = 0.4;
 /** Pixels the viewport shifts per arrow-key press. */
 export const ARROW_PAN_STEP = 64;
 
+export const MIN_NOTE_WIDTH = 48;
+// Mirrors App.css's .gp-note padding (8px top+bottom) + border (1px
+// top+bottom) and line-height (1.35), so a note can never be shorter than
+// what it takes to fit one line of its own text at its current font size.
+const NOTE_VERTICAL_CHROME = 18;
+const NOTE_LINE_HEIGHT = 1.35;
+
+export function minNoteHeight(fontSize: number): number {
+  return Math.max(32, Math.round(fontSize * NOTE_LINE_HEIGHT + NOTE_VERTICAL_CHROME));
+}
+
 export interface Viewport {
   offsetX: number;
   offsetY: number;

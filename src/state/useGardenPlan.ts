@@ -5,8 +5,12 @@ import { createEmptyPlan } from '../types';
 export const DEFAULT_CELL_COLOR = '#d7ecc8';
 export const DEFAULT_NOTE_COLOR = '#fff8d6';
 export const DEFAULT_CELL_FONT_SIZE = 11;
-export const MIN_CELL_FONT_SIZE = 4;
-export const MAX_CELL_FONT_SIZE = 28;
+// Matches the font-size this note class used before it was adjustable, so
+// older files (and newly-added notes) look the same as before by default.
+export const DEFAULT_NOTE_FONT_SIZE = 12;
+// Shared by both cells and notes - there's no reason for the two to differ.
+export const MIN_FONT_SIZE = 4;
+export const MAX_FONT_SIZE = 28;
 const MAX_RECENT_COLORS = 10;
 
 type Selection = { type: 'cell' | 'note'; id: string } | null;
@@ -26,7 +30,7 @@ type Action =
   | { type: 'UPDATE_CELL'; id: string; patch: Partial<Pick<Cell, 'color' | 'text' | 'fontSize' | 'plants' | 'rotated'>> }
   | { type: 'DELETE_CELL'; id: string }
   | { type: 'ADD_NOTE'; x: number; y: number; width?: number; height?: number; image?: string }
-  | { type: 'UPDATE_NOTE'; id: string; patch: Partial<Pick<Note, 'color' | 'text' | 'x' | 'y' | 'width' | 'height' | 'markdown'>> }
+  | { type: 'UPDATE_NOTE'; id: string; patch: Partial<Pick<Note, 'color' | 'text' | 'x' | 'y' | 'width' | 'height' | 'markdown' | 'fontSize'>> }
   | { type: 'DELETE_NOTE'; id: string }
   | { type: 'SELECT'; selection: Selection }
   | { type: 'MARK_SAVED' };
@@ -77,6 +81,7 @@ function reducer(state: State, action: Action): State {
         height: action.height ?? 140,
         color: DEFAULT_NOTE_COLOR,
         text: '',
+        fontSize: DEFAULT_NOTE_FONT_SIZE,
         image: action.image,
       };
       return {
@@ -124,7 +129,7 @@ export function useGardenPlan() {
     [],
   );
   const updateNote = useCallback(
-    (id: string, patch: Partial<Pick<Note, 'color' | 'text' | 'x' | 'y' | 'width' | 'height' | 'markdown'>>) => dispatch({ type: 'UPDATE_NOTE', id, patch }),
+    (id: string, patch: Partial<Pick<Note, 'color' | 'text' | 'x' | 'y' | 'width' | 'height' | 'markdown' | 'fontSize'>>) => dispatch({ type: 'UPDATE_NOTE', id, patch }),
     [],
   );
   const deleteNote = useCallback((id: string) => dispatch({ type: 'DELETE_NOTE', id }), []);

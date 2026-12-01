@@ -31,6 +31,9 @@ export interface Note {
   /** Render `text` as Markdown instead of plain text. Off by default —
    * only notes opt in, cell labels never support it. */
   markdown?: boolean;
+  /** Text font size in px. Optional only for files saved before this
+   * existed; always set on notes created going forward. */
+  fontSize?: number;
 }
 
 export interface GardenPlan {
